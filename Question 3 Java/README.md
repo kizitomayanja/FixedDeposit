@@ -13,6 +13,7 @@ created in the session.
 | `InvalidDepositException.java` | Custom checked exception raised when input fails validation rules. |
 | `FixedDepositService.java` | Service/repository layer. Creates deposits (via the model), stores them in memory, and exposes aggregate queries (totals, list). |
 | `FixedDepositApp.java` | Presentation layer. Console menu, input handling/re-prompting, and formatted output. Contains `main`. |
+| `FixedDepositGuiApp.java` | Simple Swing GUI for creating deposits and viewing results interactively without using the console. |
 
 ## Design decisions
 
@@ -83,13 +84,17 @@ created in the session.
 Requires **Java 17 or later** (`switch` expressions are used, which need 14+;
 the code targets 17 as requested).
 
-From the `FixedDepositApp` directory:
+### Option 1: Run the console app
+
+From the project folder:
 
 ```bash
-cd src
 javac *.java
 java FixedDepositApp
 ```
+
+This launches the text-based menu and lets you create deposits, view all deposits,
+and review a summary.
 
 You'll see a menu:
 
@@ -106,6 +111,17 @@ Choose **1** to create a deposit (you'll be prompted for name, principal,
 interest rate, and duration in years), **2** to list every deposit created
 so far with its computed maturity amount, **3** for aggregate totals, and
 **4** to exit.
+
+### Option 2: Run the simple GUI app
+
+If you prefer a graphical, interactive experience outside the console, compile and run:
+
+```bash
+javac *.java
+java FixedDepositGuiApp
+```
+
+This opens a small Swing window where you can enter deposit details and click buttons to create a deposit, view all deposits, or see a summary.
 
 ### Example session
 
